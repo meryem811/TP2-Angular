@@ -1,0 +1,10 @@
+@if (cv(); as cv) {
+  <app-cv-detail [cv]="cv" />
+  <div class="mt-3">
+    <button type="button" class="btn btn-danger me-2" (click)="deleteCv(cv)">Supprimer</button>
+    <a class="btn btn-secondary" routerLink="/cv">Retour à la liste</a>
+  </div>
+} @else {
+  <div class="alert alert-warning">CV introuvable.</div>
+  <a class="btn btn-secondary" routerLink="/cv">Retour à la liste</a>
+}

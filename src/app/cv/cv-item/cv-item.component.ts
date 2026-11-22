@@ -1,10 +1,11 @@
 import { Component, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Cv } from '../../models/cv.model';
 import { DefaultImagePipe } from '../../pipes/default-image.pipe';
 
 @Component({
   selector: 'app-cv-item',
-  imports: [DefaultImagePipe],
+  imports: [DefaultImagePipe, RouterLink],
   // Angular 22 : propriété host au lieu de @HostListener / @HostBinding
   host: {
     '(click)': 'onSelect()',

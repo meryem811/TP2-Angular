@@ -38,4 +38,8 @@ export class CvService {
   getCvs(): Cv[] {
     return this.#cvs();
   }
+
+  deleteCv(id: number): void {
+    this.#cvs.update((cvs) => cvs.filter((cv) => cv.id !== id));
+  }
 }
