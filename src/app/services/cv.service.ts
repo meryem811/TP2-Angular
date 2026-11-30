@@ -1,10 +1,16 @@
-import { Service, signal } from '@angular/core';
+import { HttpClient, httpResource } from '@angular/common/http';
+import { Service, Signal, inject, signal } from '@angular/core';
+import { Observable } from 'rxjs';
+import { API } from '../config/api.config';
 import { Cv } from '../models/cv.model';
 
 // Angular 22 : @Service() = raccourci de @Injectable({ providedIn: 'root' })
 @Service()
 export class CvService {
-  readonly #cvs = signal<Cv[]>([
+  private readonly http = inject(HttpClient);
+
+  /** Fake cvs : utilisés comme repli quand l'API ne répond pas. */
+  readonly #fakeCvs = signal<Cv[]>([
     new Cv(
       1, 'Trabelsi', 'Yasmine', 26, '55667788', 'Designer UI/UX', '',
       'Je conçois des interfaces simples et élégantes, centrées sur les besoins des utilisateurs.',
@@ -32,14 +38,36 @@ export class CvService {
     ),
   ]);
 
-  /** Liste des cvs exposée en lecture seule (asReadonly). */
-  readonly cvs = this.#cvs.asReadonly();
+  /** Fake cvs exposés en lecture seule (asReadonly). */
+  readonly fakeCvs = this.#fakeCvs.asReadonly();
 
-  getCvs(): Cv[] {
-    return this.#cvs();
+  // ---------- Lecture (GET) : httpResource, recommandé pour les requêtes GET ----------
+  // httpResource doit être créé dans un contexte d'injection :
+  // ces méthodes sont donc appelées à l'initialisation d'un champ de composant.
+
+  /** Resource de la liste des cvs (GET /personnes). */
+  cvsResource() {
+    return httpResource<Cv[]>(() => API.personnes, { defaultValue: [] });
   }
 
-  deleteCv(id: number): void {
-    this.#cvs.update((cvs) => cvs.filter((cv) => cv.id !== id));
+  /** Resource d'un cv (GET /personnes/:id), rechargée à chaque changement de l'id. */
+  cvResource(id: Signal<number>) {
+    return httpResource<Cv>(() => `${API.personnes}${id()}`);
+  }
+
+  getFakeCvById(id: number): Cv | undefined {
+    return this.#fakeCvs().find((cv) => cv.id === id);
+  }
+
+  // ---------- Mutations : HttpClient (httpResource n'est pas fait pour DELETE) ----------
+
+  /** DELETE /personnes/:id — nécessite le token, ajouté par l'authInterceptor. */
+  deleteCv(id: number): Observable<{ count: number }> {
+    return this.http.delete<{ count: number }>(`${API.personnes}${id}`);
+  }
+
+  /** Suppression locale d'un fake cv (mode hors ligne). */
+  deleteFakeCv(id: number): void {
+    this.#fakeCvs.update((cvs) => cvs.filter((cv) => cv.id !== id));
   }
 }

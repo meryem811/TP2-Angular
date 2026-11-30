@@ -1,4 +1,5 @@
 import { Component, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Cv } from '../../models/cv.model';
 import { EmbaucheService } from '../../services/embauche.service';
 import { DefaultImagePipe } from '../../pipes/default-image.pipe';
@@ -9,7 +10,7 @@ import { DefaultImagePipe } from '../../pipes/default-image.pipe';
  */
 @Component({
   selector: 'app-cv-detail',
-  imports: [DefaultImagePipe],
+  imports: [DefaultImagePipe, RouterLink],
   templateUrl: './cv-detail.component.html',
   styleUrl: './cv-detail.component.css',
 })

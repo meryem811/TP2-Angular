@@ -4,7 +4,8 @@ export class Cv {
     public name: string,
     public firstname: string,
     public age: number,
-    public cin: string,
+    // l'API renvoie le cin sous forme de nombre, les fake cvs sous forme de chaîne
+    public cin: string | number,
     public job: string,
     public path: string,
     public description: string = '',

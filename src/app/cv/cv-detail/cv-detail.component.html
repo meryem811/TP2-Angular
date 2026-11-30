@@ -34,7 +34,7 @@
         </div>
         <div class="face-footer">
           <button class="btn btn-primary btn-sm me-1" (click)="embaucher(cv)">embaucher</button>
-          <button class="btn btn-dark btn-sm">détails</button>
+          <button class="btn btn-dark btn-sm" [routerLink]="['/cv', cv.id]">détails</button>
         </div>
       </div>
     </div>

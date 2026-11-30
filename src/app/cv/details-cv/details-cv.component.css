@@ -1,0 +1,27 @@
+.details-cv {
+  max-width: 420px;
+}
+.avatar {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #212529;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+.list-group-item strong {
+  display: inline-block;
+  min-width: 90px;
+}

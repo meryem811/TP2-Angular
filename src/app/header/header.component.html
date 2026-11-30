@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand bg-light rounded mt-3 px-3">
+  <a class="navbar-brand" routerLink="/">CvTech</a>
+  <ul class="navbar-nav me-auto flex-wrap">
+    <li class="nav-item">
+      <a
+        class="nav-link small"
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >Home</a
+      >
+    </li>
+    @for (link of links; track link.path) {
+      <li class="nav-item">
+        <a class="nav-link small" [routerLink]="link.path" routerLinkActive="active">{{ link.label }}</a>
+      </li>
+    }
+  </ul>
+  <ul class="navbar-nav align-items-center">
+    @if (auth.isAuthenticated()) {
+      <li class="nav-item small text-muted me-2">{{ auth.email() }}</li>
+      <li class="nav-item">
+        <button class="btn btn-link nav-link small" type="button" (click)="logout()">Logout</button>
+      </li>
+    } @else {
+      <li class="nav-item">
+        <a class="nav-link small" routerLink="/login" routerLinkActive="active">Login</a>
+      </li>
+    }
+  </ul>
+</nav>

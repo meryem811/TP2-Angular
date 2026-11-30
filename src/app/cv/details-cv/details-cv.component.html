@@ -1,0 +1,31 @@
+@if (cvResource.isLoading()) {
+  <div class="alert alert-info py-2 small">Chargement du cv...</div>
+} @else if (cv(); as cv) {
+  <div class="details-cv">
+    <h4 class="fw-normal">Cv {{ cv.firstname }} {{ cv.name }}</h4>
+    @if (isFake()) {
+      <span class="badge text-bg-warning mb-2">Fake cv (API indisponible)</span>
+    }
+    <div class="text-center my-3">
+      <img class="avatar" [src]="cv.path | defaultImage" [alt]="cv.name" />
+    </div>
+
+    <h5 class="fw-normal">
+      <span class="info-icon">i</span>
+      Informations
+    </h5>
+    <ul class="list-group mb-3">
+      <li class="list-group-item list-group-item-secondary"><strong>Name</strong> {{ cv.name }}</li>
+      <li class="list-group-item list-group-item-secondary"><strong>Firstname</strong> {{ cv.firstname }}</li>
+      <li class="list-group-item list-group-item-secondary"><strong>Job</strong> {{ cv.job }}</li>
+      <li class="list-group-item list-group-item-secondary"><strong>Age</strong> {{ cv.age }}</li>
+      <li class="list-group-item list-group-item-secondary"><strong>Cin</strong> {{ cv.cin }}</li>
+    </ul>
+
+    <div class="text-center">
+      <button type="button" class="btn btn-danger btn-sm" (click)="supprimer(cv)">Supprimer</button>
+    </div>
+  </div>
+} @else {
+  <div class="alert alert-danger">Le cv demandé est introuvable.</div>
+}

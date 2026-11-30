@@ -1,0 +1,46 @@
+<form [formRoot]="loginForm" novalidate>
+  @if (loginError(); as error) {
+    <div class="alert alert-danger py-2 small">{{ error }}</div>
+  }
+
+  <div class="mb-2">
+    <label for="email" class="form-label small mb-1">Email :</label>
+    <input id="email" type="email" class="form-control form-control-sm" [formField]="loginForm.email" />
+    <!-- message d'erreur visible seulement si le champ a été touché ou modifié -->
+    @let emailState = loginForm.email();
+    @if (emailState.invalid() && (emailState.touched() || emailState.dirty())) {
+      <div class="alert alert-danger py-1 px-2 mt-1 mb-0 small">
+        @for (error of emailState.errors(); track error.kind) {
+          <div>{{ error.message }}</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label small mb-1">Password :</label>
+    <input
+      id="password"
+      type="password"
+      class="form-control form-control-sm"
+      [formField]="loginForm.password"
+    />
+    @let passwordState = loginForm.password();
+    @if (passwordState.invalid() && (passwordState.touched() || passwordState.dirty())) {
+      <div class="invalid-feedback d-block">{{ passwordState.errors()[0]?.message }}</div>
+    }
+  </div>
+
+  <!-- binding sur la propriété disabled : cliquable uniquement si le formulaire est valide -->
+  <button
+    type="submit"
+    class="btn btn-success btn-sm"
+    [disabled]="!loginForm().valid() || loginForm().submitting()"
+  >
+    @if (loginForm().submitting()) {
+      Connexion...
+    } @else {
+      Login
+    }
+  </button>
+</form>

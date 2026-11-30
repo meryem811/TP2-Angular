@@ -1,3 +1,6 @@
+@if (cvsResource.isLoading()) {
+  <div class="alert alert-info py-2 small">Chargement des cvs...</div>
+}
 <div class="row g-3">
   <div class="col-md-6">
     <app-cv-list [cvs]="cvs()" (selectCv)="selectedCv.set($event)" />
